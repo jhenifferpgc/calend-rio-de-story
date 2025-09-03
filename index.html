@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário de Quiz para Stories</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f0ff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #003366;
+    }
+    .quiz-item {
+      background-color: #ffffff;
+      border: 2px solid #99ccff;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,51,0.1);
+    }
+    .date {
+      font-weight: bold;
+      color: #003366;
+    }
+    .product {
+      color: #0059b3;
+      font-weight: bold;
+    }
+    .question {
+      margin: 10px 0 5px;
+      color: #003366;
+    }
+    .options {
+      margin-left: 20px;
+      color: #000;
+    }
+    .correct {
+      color: #006600;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Calendário de Quiz para Stories - Setembro</h1>
+
+  <div id="quiz-container"></div>
+
+  <script>
+    const quizData = [
+      { date: '04/09 - Quarta-feira', product: 'Jazam: Ducrem Smile', question: 'O que torna o Ducrem Smile tão divertido?', options: ['A) Vem com colher personalizada', 'B) Tem dupla camada de sabores', 'C) Tem embalagem com rostinho e colherzinha'], correct: 'C' },
+      { date: '05/09 - Quinta-feira', product: 'Doremus: Choco Brownie', question: 'Qual é a textura do Choco Brownie da Doremus?', options: ['A) Cremosa com pedaços de brownie', 'B) Líquida e aerada', 'C) Crocante por fora, dura por dentro'], correct: 'A' },
+      { date: '06/09 - Sexta-feira', product: 'VaBene: Variegato Cookies & Cream', question: 'O que é o Variegato Cookies & Cream da VaBene?', options: ['A) Calda de frutas vermelhas', 'B) Creme com pedaços de biscoito', 'C) Chantilly com chocolate'], correct: 'B' },
+      { date: '07/09 - Sábado', product: 'Jazam: Dip Ball Display', question: 'O que são as bolinhas do Dip Ball da Jazam?', options: ['A) Gomas com recheio azedinho', 'B) Bolinhas crocantes para mergulhar no creme', 'C) Balas mastigáveis tutti-frutti'], correct: 'B' },
+      { date: '08/09 - Domingo', product: 'Doremus: Caramelo Cream', question: 'Qual é a principal característica do Caramelo Cream da Doremus?', options: ['A) Sabor salgado intenso', 'B) Um creme doce, liso e dourado', 'C) Recheio com cristais de açúcar'], correct: 'B' },
+      { date: '09/09 - Segunda-feira', product: 'VaBene: Variegato Pistachio', question: 'O Variegato Pistachio é ideal para:', options: ['A) Recheios de frutas tropicais', 'B) Um sabor refinado e único', 'C) Decorar bolos infantis'], correct: 'B' },
+      { date: '10/09 - Terça-feira', product: 'Jazam: Dip Granulét Display', question: 'Como é o Dip Granulét da Jazam?', options: ['A) Creme de chocolate com granulado e pazinha', 'B) Pirulito com pozinho azedo', 'C) Balas coloridas recheadas'], correct: 'A' },
+      { date: '11/09 - Quarta-feira', product: 'Doremus: Creme de Valsa', question: 'O Creme de Valsa da Doremus lembra o sabor de:', options: ['A) Avelã com cacau', 'B) Bombom clássico de festa', 'C) Chocolate branco puro'], correct: 'B' },
+      { date: '12/09 - Quinta-feira', product: 'VaBene: Variegato Leitinho', question: 'O que torna o Variegato Leitinho especial?', options: ['A) Crocância de castanhas', 'B) Sabor marcante de leite condensado, textura cremosa', 'C) À base de creme de leite puro'], correct: 'B' },
+      { date: '13/09 - Sexta-feira', product: 'Jazam: Coração Display', question: 'Qual é o conteúdo do Coração Display da Jazam?', options: ['A) Mini pastilhas confeitadas de chocolate', 'B) Bombons sortidos', 'C) Balas de goma'], correct: 'A' },
+      { date: '14/09 - Sábado', product: 'Doremus: Choco Trufa Branca', question: 'Qual é a experiência do Choco Trufa Branca da Doremus?', options: ['A) Sabor delicado de frutas', 'B) Trufa de chocolate branco com textura fluida ideal para sorvetes', 'C) Chocolate meio amargo com crocância'], correct: 'B' },
+      { date: '15/09 - Domingo', product: 'VaBene: Variegato Flocos Maltados', question: 'O que caracteriza o Variegato Flocos Maltados?', options: ['A) Sabor maltado intenso com flocos crocantes e textura cremosa', 'B) Base líquida de chocolate', 'C) Creme com flocos integrais de aveia'], correct: 'A' },
+      { date: '16/09 - Segunda-feira', product: 'Doremus: Paçoca Cream', question: 'Qual é o sabor marcante do Paçoca Cream?', options: ['A) Amendoim cremoso e levemente salgado', 'B) Castanha caramelizada', 'C) Doce de leite com canela'], correct: 'A' },
+      { date: '17/09 - Terça-feira', product: 'VaBene: Variegato Bombom', question: 'O Variegato Bombom combina bem com:', options: ['A) Massas salgadas', 'B) Sorvetes e recheios cremosos', 'C) Bebidas quentes'], correct: 'B' },
+      { date: '18/09 - Quarta-feira', product: 'Doremus: Choco Leitinho (Mega Crunch)', question: 'Qual é o diferencial do Choco Leitinho?', options: ['A) Sabor de chocolate amargo quadriculado', 'B) Sabor clássico de leitinho com pedaços crocantes de biscoito', 'C) Creme de avelã sem crocância'], correct: 'B' },
+      { date: '19/09 - Quinta-feira', product: 'VaBene: Bisnaga Avelã com Cacau', question: 'A bisnaga de avelã da VaBene é ideal para:', options: ['A) Rechear, decorar e saborear direto da embalagem', 'B) Misturar com refrigerantes', 'C) Calda líquida para bebidas'], correct: 'A' },
+      { date: '20/09 - Sexta-feira', product: 'Doremus: Choco Wafler', question: 'O Choco Wafler tem:', options: ['A) Camadas de wafer crocante com creme de chocolate', 'B) Massa folhada com trufa', 'C) Crosta dura com centro líquido'], correct: 'A' },
+      { date: '21/09 - Sábado', product: 'VaBene: Bisnaga Leitinho', question: 'A bisnaga Leitinho tem sabor:', options: ['A) Leite em pó com toque doce', 'B) Chocolate branco com limão', 'C) Creme de nata com frutas'], correct: 'A' },
+      { date: '22/09 - Domingo', product: 'Marvi: Calda de Chocolate', question: 'O que a calda de chocolate Marvi oferece?', options: ['A) Textura aerada para sorvetes', 'B) Cobertura cremosa e brilhante para sobremesas', 'C) Mistura instantânea para bebidas'], correct: 'B' },
+      { date: '23/09 - Segunda-feira', product: 'Marvi: Calda de Morango', question: 'A calda de morango Marvi é ideal para:', options: ['A) Pequenos doces glaceados', 'B) Decorar sorvete e petit gâteau com sabor frutado', 'C) Bebida sabor morango'], correct: 'B' },
+      { date: '24/09 - Terça-feira', product: 'Feinkost: Granola', question: 'A Granola Feinkost Cróqui se destaca por:', options: ['A) Mistura integral de fibras, aveia e frutas secas', 'B) Barras de granola compactadas', 'C) Sabor artificial de frutas vermelhas'], correct: 'A' },
+      { date: '25/09 - Quarta-feira', product: 'Nutriway: Composto Lácteo', question: 'O composto lácteo Nutriway é feito com:', options: ['A) Leite puro desidratado', 'B) Mistura láctea com gordura vegetal e maltodextrina', 'C) Base de soja em pó'], correct: 'B' },
+      { date: '26/09 - Quinta-feira', product: 'Leitino: Composto Açaí', question: 'O composto Leitino para açaí serve para:', options: ['A) Substituir leite, realçando sabor e cremosidade no açaí', 'B) Base para sorvetes gelados à base de soja', 'C) Pó saborizado só para bebidas'], correct: 'A' },
+      { date: '27/09 - Sexta-feira', product: 'Plastjet: Colher Roxa 16cm', question: 'O principal diferencial da colher Plastjet de 16cm é:', options: ['A) Leveza para sorvetes finos', 'B) Estrutura reforçada, ideal para açaí e sorvetes', 'C) Uso exclusivo para kits de sobremesa'], correct: 'B' },
+      { date: '28/09 - Sábado', product: 'VaBene: Mega Ball', question: 'O Mega Ball VaBene é um cereal coberto com:', options: ['A) Chocolate cristalizado', 'B) Chocolate ao leite, ideal para confeitaria', 'C) Recheio de marshmallow'], correct: 'B' },
+      { date: '29/09 - Domingo', product: 'VaBene: Amendoim Torrado', question: 'O amendoim torrado da VaBene é:', options: ['A) Selecionado, integral e rico em proteínas', 'B) Recoberto com açúcar e corante', 'C) Amendoim importado caramelizado'], correct: 'A' },
+      { date: '30/09 - Segunda-feira', product: 'Resumo Interativo', question: 'Qual desses produtos você mais gostou durante o mês?', options: ['A) Cremes e variegatos', 'B) Chocolates e coberturas', 'C) Açaí, granola ou utensílios'], correct: 'A' }
+    ];
+
+    const container = document.getElementById('quiz-container');
+
+    quizData.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'quiz-item';
+      div.innerHTML = `
+        <div class="date">${item.date}</div>
+        <div class="product">${item.product}</div>
+        <div class="question">${item.question}</div>
+        <div class="options">
+          ${item.options.map(opt => opt.startsWith(item.correct) ? `<span class='correct'>${opt}</span>` : opt).join('<br>')}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
